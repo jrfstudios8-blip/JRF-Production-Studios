@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JRFPS | Private Enterprise Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --jrf-glow: #00ff41; --jrf-accent: #00d4ff; --jrf-bg: #020202; }
+        body { background: var(--jrf-bg); color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; height: 100vh; }
+        .terminal-bg { background: linear-gradient(135deg, #050505 0%, #0a0a0a 100%); }
+        .glass-panel { background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.05); }
+        .neon-border { border: 1px solid var(--jrf-glow); box-shadow: 0 0 10px rgba(0, 255, 65, 0.2); }
+        .theater-card { transition: all 0.3s ease; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); }
+        .theater-card:hover { border-color: var(--jrf-accent); transform: translateY(-5px); background: rgba(0, 212, 255, 0.05); }
+        #login-overlay { z-index: 9999; background: #000; }
+        .sidebar-btn:hover { background: rgba(255,255,255,0.05); color: var(--jrf-glow); }
+        .ai-pulse { animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body class="flex flex-col lg:flex-row">
+
+    <!-- PASSWORD PROTECTION OVERLAY -->
+    <div id="login-overlay" class="fixed inset-0 flex items-center justify-center p-6">
+        <div class="max-w-md w-full glass-panel p-8 rounded-2xl text-center neon-border">
+            <h1 class="text-2xl font-black tracking-tighter mb-2">JAMIE RAE FREI</h1>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-8 text-green-500">Private Production Studios Access</p>
+            <input type="password" id="pass-input" placeholder="ENTER ACCESS KEY" class="w-full bg-black border border-white/10 p-4 rounded-lg text-center text-green-500 mb-4 focus:border-green-500 outline-none">
+            <button onclick="checkPass()" class="w-full bg-green-600 text-black font-bold py-4 rounded-lg hover:bg-green-400 transition">SECURE LOGIN</button>
+            <p id="error-msg" class="text-red-600 text-[10px] mt-4 hidden">ACCESS DENIED: INVALID CREDENTIALS</p>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD (HIDDEN UNTIL LOGIN) -->
+    <div id="dashboard" class="hidden flex flex-col lg:flex-row w-full h-full">
+        
+        <!-- SIDEBAR -->
+        <nav class="w-full lg:w-72 glass-panel border-r border-white/10 flex flex-col">
+            <div class="p-6 border-b border-white/10">
+                <div class="text-[10px] text-green-500 font-bold mb-1 uppercase">Cloud Enterprise</div>
+                <div class="text-sm font-black italic">JRFPS DASHBOARD</div>
+            </div>
+            
+            <div class="flex-grow py-6 overflow-y-auto space-y-1">
+                <button onclick="showTab('market')" class="sidebar-btn w-full px-6 py-3 text-left flex items-center gap-3 text-sm">
+                    <i class="fas fa-store"></i> 50-Store Marketplace
+                </button>
+                <button onclick="showTab('theater')" class="sidebar-btn w-full px-6 py-3 text-left flex items-center gap-3 text-sm">
+                    <i class="fas fa-film"></i> Theater Terminal
+                </button>
+                <button onclick="showTab('studio')" class="sidebar-btn w-full px-6 py-3 text-left flex items-center gap-3 text-sm">
+                    <i class="fas fa-wand-magic-sparkles"></i> AI Creation Studio
+                </button>
+                <button onclick="showTab('terminal')" class="sidebar-btn w-full px-6 py-3 text-left flex items-center gap-3 text-sm">
+                    <i class="fas fa-terminal"></i> Build Terminal
+                </button>
+            </div>
+
+            <div class="p-6 border-t border-white/10 text-[10px] text-gray-500">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 ai-pulse"></span> SYSTEM: CLOUD SYNCED
+                </div>
+                <div>OWNER: JAMIE RAE FREI</div>
+            </div>
+        </nav>
+
+        <!-- CONTENT -->
+        <main class="flex-grow flex flex-col overflow-hidden bg-[#050505]">
+            <header class="h-16 glass-panel border-b border-white/10 flex items-center justify-between px-8">
+                <div id="active-title" class="text-xs font-bold uppercase tracking-widest text-green-500">Marketplace Management</div>
+                <div class="flex gap-4">
+                    <span class="text-[10px] text-gray-500">CLOUD NODE: <span class="text-white">JRF-Texas-01</span></span>
+                </div>
+            </header>
+
+            <div class="flex-grow overflow-y-auto p-8">
+                
+                <!-- MARKETPLACE TAB: 50 STORES -->
+                <div id="tab-market" class="tab-content">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h2 class="text-3xl font-black italic">50 STOREFRONT WORLDWIDE MOVEMENT</h2>
+                            <p class="text-xs text-gray-500">"A Transwoman's Opened Closet" - Global Marketplace Grid</p>
+                        </div>
+                        <button onclick="triggerAIBuild()" class="bg-blue-600 px-6 py-2 rounded text-xs font-bold">AI OPERATION MANAGER</button>
+                    </div>
+
+                    <div id="store-grid" class="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-10 gap-3">
+                        <!-- JS will inject 50 store templates here -->
+                    </div>
+                </div>
+
+                <!-- THEATER TERMINAL: 10 VIRTUAL THEATERS -->
+                <div id="tab-theater" class="tab-content hidden">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-black italic">VIRTUAL THEATER TERMINAL</h2>
+                        <p class="text-xs text-gray-500">10 High-Fidelity Interactive Performance Hubs</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6" id="theater-grid">
+                        <!-- JS will inject 10 theaters here -->
+                    </div>
+                </div>
+
+                <!-- AI CREATION STUDIO -->
+                <div id="tab-studio" class="tab-content hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 glass-panel p-8 rounded-2xl">
+                            <h3 class="text-lg font-bold mb-6 italic">STORYTELLING MAGIC STUDIO</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="text-[10px] text-gray-500 uppercase">AI Build Prompt Window</label>
+                                    <textarea id="ai-prompt" class="w-full h-48 bg-black border border-white/10 rounded-xl mt-2 p-6 text-green-500 outline-none focus:border-green-500" placeholder="Describe the story performance... (e.g., 'Generate 15 visual and audio creations for the Transwoman Open Closet movement focus on life-saving narrative.')"></textarea>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button class="bg-zinc-900 border border-white/10 py-4 rounded text-xs">VISUAL ENGINE: 20 SENSORY ASSETS</button>
+                                    <button class="bg-zinc-900 border border-white/10 py-4 rounded text-xs">AUDIO ENGINE: VOICE & SOUNDSCAPE</button>
+                                </div>
+                                <button onclick="runAIOperation()" class="w-full bg-white text-black font-black py-4 rounded-xl">CREATE MAGIC PERFORMANCE</button>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="glass-panel p-6 rounded-2xl">
+                                <h4 class="text-xs font-bold mb-4">THEME EDITOR</h4>
+                                <div class="space-y-3">
+                                    <div class="h-10 bg-green-900/20 border border-green-900 flex items-center px-4 text-[10px]">THEME: OPENED CLOSET DARK</div>
+                                    <div class="h-10 bg-zinc-900 border border-white/10 flex items-center px-4 text-[10px]">THEME: TRANS GLOW</div>
+                                    <div class="h-10 bg-zinc-900 border border-white/10 flex items-center px-4 text-[10px]">THEME: HUMANITY MINIMAL</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUILD TERMINAL -->
+                <div id="tab-terminal" class="tab-content hidden">
+                    <div class="bg-black p-8 rounded-2xl border border-white/10 h-[60vh] overflow-y-auto font-mono text-xs text-green-500" id="terminal-out">
+                        [SYS] JRFPS Private Cloud Terminal Initialized...<br>
+                        [SYS] Ready for Command...<br>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Security logic
+        function checkPass() {
+            const pass = document.getElementById('pass-input').value;
+            if (pass === "JRFStudios2025") { // Your password
+                document.getElementById('login-overlay').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                initApp();
+            } else {
+                document.getElementById('error-msg').classList.remove('hidden');
+            }
+        }
+
+        // Initialize Marketplace and Theaters
+        function initApp() {
+            const grid = document.getElementById('store-grid');
+            for(let i=1; i<=50; i++) {
+                grid.innerHTML += `
+                    <div class="aspect-square glass-panel border border-white/5 flex flex-col items-center justify-center gap-2 rounded-lg group cursor-pointer hover:border-green-500">
+                        <span class="text-[8px] text-gray-500">STORE_SLOT</span>
+                        <span class="text-[10px] font-bold">#${i}</span>
+                        <div class="text-[8px] text-zinc-700">BLANK_TEMPLATE</div>
+                    </div>
+                `;
+            }
+
+            const theaterGrid = document.getElementById('theater-grid');
+            for(let i=1; i<=10; i++) {
+                theaterGrid.innerHTML += `
+                    <div class="theater-card glass-panel rounded-2xl p-6 text-center">
+                        <i class="fas fa-masks-theater text-3xl mb-4 text-blue-500"></i>
+                        <h4 class="text-xs font-bold">VIRTUAL THEATER #${i}</h4>
+                        <p class="text-[9px] text-gray-500 mt-2 italic uppercase">Portal Entry Ready</p>
+                        <button class="mt-4 text-[10px] bg-white text-black px-4 py-1 font-bold">LAUNCH</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Tab Management
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            document.getElementById('active-title').innerText = tab.toUpperCase() + " MANAGEMENT";
+        }
+
+        // AI Operations
+        function log(msg) {
+            const out = document.getElementById('terminal-out');
+            out.innerHTML += `> [${new Date().toLocaleTimeString()}] ${msg}<br>`;
+            out.scrollTop = out.scrollHeight;
+        }
+
+        function runAIOperation() {
+            showTab('terminal');
+            log("INITIATING STORYTELLING MAGIC ENGINE...");
+            log("GENERATING 20 VISUAL ASSETS FOR TRANSWOMAN OPEN CLOSET...");
+            log("MASTERING AUDIO NARRATIVES AND SOUNDSCAPES...");
+            setTimeout(() => {
+                log("AI PERFORMANCE COMPLETE. SYNCING TO THEATER TERMINAL...");
+                alert("Storytelling Performance Created & Ready to Perform.");
+            }, 3000);
+        }
+
+        function triggerAIBuild() {
+            log("AI OPERATION MANAGER: REPLICATING 50 STOREFRONT TEMPLATES...");
+            setTimeout(() => log("ALL 50 LIVE STORES READY TO PERFORM."), 2000);
+        }
+    </script>
+</body>
+</html>
